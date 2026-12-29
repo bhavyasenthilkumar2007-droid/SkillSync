@@ -1,0 +1,253 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillSync | Resume Analyzer</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #080d1b;
+            color: #ffffff;
+            min-height: 100vh;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 8%;
+            border-bottom: 1px solid #202b45;
+        }
+
+        .logo {
+            font-size: 27px;
+            font-weight: bold;
+            color: #a78bfa;
+        }
+
+        .nav-links a {
+            color: #ffffff;
+            text-decoration: none;
+            margin-left: 25px;
+            font-size: 15px;
+        }
+
+        .nav-links a:hover {
+            color: #a78bfa;
+        }
+
+        .hero {
+            max-width: 1100px;
+            margin: auto;
+            padding: 110px 25px 80px;
+            text-align: center;
+        }
+
+        .tag {
+            display: inline-block;
+            background: #1b2140;
+            color: #b9a5ff;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-size: 13px;
+            margin-bottom: 25px;
+        }
+
+        h1 {
+            font-size: clamp(38px, 7vw, 65px);
+            line-height: 1.15;
+            margin-bottom: 25px;
+        }
+
+        h1 span {
+            color: #a78bfa;
+        }
+
+        .description {
+            max-width: 650px;
+            margin: auto;
+            color: #aab4ca;
+            font-size: 17px;
+            line-height: 1.8;
+        }
+
+        .buttons {
+            margin-top: 35px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 28px;
+            border-radius: 9px;
+            text-decoration: none;
+            font-weight: bold;
+            margin: 8px;
+        }
+
+        .primary {
+            background: #8b5cf6;
+            color: white;
+        }
+
+        .primary:hover {
+            background: #7544dc;
+        }
+
+        .secondary {
+            border: 1px solid #626d89;
+            color: white;
+        }
+
+        .secondary:hover {
+            background: #1b2540;
+        }
+
+        .features {
+            max-width: 1100px;
+            margin: 20px auto 80px;
+            padding: 0 25px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 22px;
+        }
+
+        .feature-card {
+            background: #111a2e;
+            border: 1px solid #263451;
+            border-radius: 15px;
+            padding: 30px;
+        }
+
+        .feature-card .icon {
+            font-size: 32px;
+            margin-bottom: 18px;
+        }
+
+        .feature-card h3 {
+            margin-bottom: 12px;
+            color: #c4b5fd;
+        }
+
+        .feature-card p {
+            color: #aab4ca;
+            line-height: 1.7;
+            font-size: 14px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #78849e;
+            border-top: 1px solid #202b45;
+        }
+
+        @media (max-width: 600px) {
+            nav {
+                padding: 20px;
+                flex-direction: column;
+                gap: 18px;
+            }
+
+            .nav-links a {
+                margin: 0 8px;
+            }
+
+            .hero {
+                padding-top: 75px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo">✦ SkillSync</div>
+
+        <div class="nav-links">
+            <a href="{{ url_for('index') }}">Home</a>
+            <a href="{{ url_for('login') }}">Login</a>
+            <a href="{{ url_for('register') }}">Register</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="tag">SMART RESUME ANALYSIS PLATFORM</div>
+
+        <h1>
+            Discover Your Skills.<br>
+            Build Your <span>Career.</span>
+        </h1>
+
+        <p class="description">
+            Analyze your resume, discover your skill gaps and
+            understand how well your skills match your dream job.
+            Take the next step towards your career with SkillSync.
+        </p>
+
+        <div class="buttons">
+            <a href="{{ url_for('register') }}" class="btn primary">
+                Get Started →
+            </a>
+
+            <a href="{{ url_for('login') }}" class="btn secondary">
+                Login
+            </a>
+        </div>
+    </section>
+
+    <section class="features">
+
+        <div class="feature-card">
+            <div class="icon">📄</div>
+            <h3>Resume Analysis</h3>
+            <p>
+                Upload your PDF resume and automatically
+                identify the skills mentioned in it.
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <div class="icon">📊</div>
+            <h3>Skill Match Score</h3>
+            <p>
+                Compare your existing skills with the
+                requirements of your selected job role.
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <div class="icon">🎯</div>
+            <h3>Skill Gap Analysis</h3>
+            <p>
+                Discover missing skills and get suggestions
+                to improve your career readiness.
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <div class="icon">📥</div>
+            <h3>PDF Reports</h3>
+            <p>
+                Generate and download a report containing
+                your resume analysis results.
+            </p>
+        </div>
+
+    </section>
+
+    <footer>
+        © 2026 SkillSync | Resume and Job Skill Analyzer
+    </footer>
+
+</body>
+</html>

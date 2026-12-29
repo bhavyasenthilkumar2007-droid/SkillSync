@@ -1,0 +1,54 @@
+
+{% extends "base.html" %}
+{% block title %}Analysis Results | SkillSync{% endblock %}
+{% block content %}
+<section class="page-container">
+    <div class="page-heading">
+        <span class="eyebrow">ANALYSIS COMPLETE</span>
+        <h1>Your Resume Results</h1>
+        <p class="muted">Target role: {{ analysis['job_role'] }}</p>
+    </div>
+
+    <div class="result-score-card">
+        <p>Skill Match Score</p>
+        <div class="big-score">{{ analysis['match_score'] }}%</div>
+        <p class="muted">Based on the predefined skills for this job role.</p>
+    </div>
+
+    <div class="result-grid">
+        <div class="result-card">
+            <h2>✓ Matched Skills</h2>
+            {% if matched_skills %}
+                {% for skill in matched_skills %}
+                    <span class="skill-tag matched">{{ skill }}</span>
+                {% endfor %}
+            {% else %}
+                <p class="muted">No matching skills found.</p>
+            {% endif %}
+        </div>
+
+        <div class="result-card">
+            <h2>! Missing Skills</h2>
+            {% if missing_skills %}
+                {% for skill in missing_skills %}
+                    <span class="skill-tag missing">{{ skill }}</span>
+                {% endfor %}
+            {% else %}
+                <p class="muted">No missing skills found.</p>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="result-card suggestions-card">
+        <h2>Learning Suggestions</h2>
+        {% for suggestion in suggestions %}
+            <p class="suggestion-item">→ {{ suggestion }}</p>
+        {% endfor %}
+    </div>
+
+    <div class="action-buttons">
+        <a href="{{ url_for('download_report', analysis_id=analysis['id']) }}" class="btn primary">Download PDF Report</a>
+        <a href="{{ url_for('analyzer') }}" class="btn secondary">Analyze Another Resume</a>
+    </div>
+</section>
+{% endblock %}

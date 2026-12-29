@@ -1,0 +1,38 @@
+
+{% extends "base.html" %}
+{% block title %}Resume Analyzer | SkillSync{% endblock %}
+{% block content %}
+<section class="page-container">
+    <div class="page-heading">
+        <span class="eyebrow">SMART RESUME ANALYSIS</span>
+        <h1>Analyze Your Resume</h1>
+        <p class="muted">Upload a PDF and select your target job role.</p>
+    </div>
+
+    <div class="form-card">
+        <form method="POST" action="{{ url_for('analyzer') }}" enctype="multipart/form-data">
+
+            <label for="job_role">Select Your Target Job Role</label>
+            <select id="job_role" name="job_role" required>
+                <option value="">Choose a job role</option>
+                <option value="Web Developer">Web Developer</option>
+                <option value="Software Developer">Software Developer</option>
+                <option value="Python Developer">Python Developer</option>
+                <option value="Data Analyst">Data Analyst</option>
+                <option value="Machine Learning Engineer">Machine Learning Engineer</option>
+            </select>
+
+            <label for="resume">Upload Your Resume (PDF only)</label>
+            <div class="upload-area">
+                <div class="upload-icon">📄</div>
+                <h3>Choose your resume</h3>
+                <p class="muted">Maximum file size: 5 MB</p>
+                <input type="file" id="resume" name="resume" accept=".pdf,application/pdf" required>
+                <p id="file-name" class="file-name">No file selected</p>
+            </div>
+
+            <button type="submit" class="btn primary full">Analyze My Resume →</button>
+        </form>
+    </div>
+</section>
+{% endblock %}

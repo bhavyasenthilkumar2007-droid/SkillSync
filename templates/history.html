@@ -1,0 +1,44 @@
+
+{% extends "base.html" %}
+{% block title %}History | SkillSync{% endblock %}
+{% block content %}
+<section class="page-container">
+    <div class="page-heading">
+        <span class="eyebrow">YOUR PROGRESS</span>
+        <h1>Analysis History</h1>
+        <p class="muted">Review your previous resume analyses.</p>
+    </div>
+
+    {% if analyses %}
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Job Role</th>
+                    <th>Match Score</th>
+                    <th>Date</th>
+                    <th>Result</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in analyses %}
+                <tr>
+                    <td>{{ item['job_role'] }}</td>
+                    <td><span class="score-pill">{{ item['match_score'] }}%</span></td>
+                    <td>{{ item['created_at'] }}</td>
+                    <td><a href="{{ url_for('results', analysis_id=item['id']) }}">View Results →</a></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <div>📂</div>
+        <h3>Your history is empty</h3>
+        <p class="muted">Your completed analyses will appear here.</p>
+        <a href="{{ url_for('analyzer') }}" class="btn primary">Analyze Resume</a>
+    </div>
+    {% endif %}
+</section>
+{% endblock %}
